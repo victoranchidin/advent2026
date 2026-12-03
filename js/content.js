@@ -139,15 +139,17 @@ const RP={
 };
 const norm=x=>typeof x==='string'?(BANK[x]?['mc',x]:['calc',x]):x;
 function plan(L,d){
-  if(L===1)return{spiel:DAYS[d-1],lesen:LES[d-1],rechnen:MATH[d-1]};
+  if(L===1)return{spiel:DAYS[d-1],lesen:LES[d-1],verstehen:vplan(1,d),rechnen:MATH[d-1]};
   const sp=d===24?['tree',1]:SP[L][(d-1)%SP[L].length];
   const lp=LP[L];let le;
   if(lp.st[d]!=null)le=['geschichte',lp.st[d]];
   else{let i=0;for(let x=1;x<d;x++)if(lp.st[x]==null)i++;le=norm(lp.pool[i%lp.pool.length])}
   const rp=RP[L];
-  return{spiel:sp,lesen:le,rechnen:norm(rp[(d-1)%rp.length])};
+  return{spiel:sp,lesen:le,verstehen:vplan(L,d),rechnen:norm(rp[(d-1)%rp.length])};
 }
 G.mc=(A,key,done)=>{const b=BANK[key],li=store.lang==='en'?1:0;setI(b.i[li]);const L=shuffle(b.it);
   quiz(A,Math.min(5,L.length),r=>{const it=L[r],ans=it[1],o=b.fx?b.fx:shuffle(it.slice(1));
     const pr=it[0]?(b.gap?`<div class="sent">${it[0].replace('___',`<span class="gap">${ans}</span>`)}</div>`:`<div class="sent">${it[0]}</div>`):'';
     return{prompt:pr,options:o,answer:o.indexOf(ans),cls:'words'+(b.long?' long':''),onRight:b.gap?A=>A.querySelector('.gap').classList.add('filled'):null}},done)};
+
+const vplan=(L,d)=>{const P=VPOOL[L];return['verstehen',P[(d-1)%P.length]]};

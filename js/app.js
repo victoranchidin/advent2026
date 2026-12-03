@@ -15,7 +15,7 @@ const isToday=d=>today0().getTime()===new Date(YEAR,11,d).getTime();
 
 function applyText(){document.documentElement.lang=store.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#l-en').classList.toggle('on',store.lang==='en');$('#l-de').classList.toggle('on',store.lang==='de');$('#snd').textContent=store.sound?'🔊':'🔇';$('#lvl').textContent='🎓 '+(store.level?lvlName(store.level):t('lvl'));document.title=t('title')}
 function renderCal(){
-  $('#grid').innerHTML=ORDER.map(d=>{const done=full(d),n=(cur()[d]||[]).length;return `<button class="door c${d%5} d${d} ${isOpen(d)?'':'locked'} ${done?'done':''} ${isToday(d)&&!done?'today':''}" data-d="${d}" aria-label="${t('door',d)}"><span class="behind">${STICK[d-1]}</span><span class="leaf"><b>${d}</b></span>${done?'<i class="badge">★</i>':n?`<i class="mini">${'★'.repeat(n)}${'☆'.repeat(3-n)}</i>`:''}</button>`}).join('');
+  $('#grid').innerHTML=ORDER.map(d=>{const done=full(d),n=(cur()[d]||[]).length;return `<button class="door c${d%5} d${d} ${isOpen(d)?'':'locked'} ${done?'done':''} ${isToday(d)&&!done?'today':''}" data-d="${d}" aria-label="${t('door',d)}"><span class="behind">${STICK[d-1]}</span><span class="leaf"><b>${d}</b></span>${done?'<i class="badge">★</i>':n?`<i class="mini">${'★'.repeat(n)}${'☆'.repeat(4-n)}</i>`:''}</button>`}).join('');
   $('#stars').textContent=t('stars',total());
   document.querySelectorAll('.door').forEach(b=>b.onclick=()=>doorClick(b));
 }
@@ -32,12 +32,12 @@ const setI=s=>{$('#gi').textContent=s;$('#gi').hidden=!s};
 let mode='day';
 const reset=()=>{session++;timers.forEach(clearTimeout);timers=[];keyH=null;try{speechSynthesis.cancel()}catch(e){}};
 const TASK=(d,k)=>plan(store.level||1,d)[k];
-const nameOf=([g,p])=>{const li=store.lang==='en'?2:1;return g==='mc'?BANK[p].n[li-1]:g==='calc'?MT[p][li]:t('n_'+g)};
+const nameOf=([g,p])=>{const li=store.lang==='en'?2:1;return g==='mc'?BANK[p].n[li-1]:g==='calc'?MT[p][li]:g==='verstehen'?VN[p][li-1]:t('n_'+g)};
 const lvlName=L=>L===9?t('adults'):t('lvlN',L);
 function openDay(d){
   reset();mode='day';curDay=d;
   $('#dn').textContent=d;$('#gt').textContent=t('door',d);setI(full(d)?t('dayall'):t('pick'));
-  const ic={spiel:'🎮',lesen:'📖',rechnen:'🧮'};
+  const ic={spiel:'🎮',lesen:'📖',verstehen:'🧠',rechnen:'🧮'};
   const A=$('#area');
   A.innerHTML=`<div class="tiles">${KINDS.map(k=>`<button class="tile ${has(d,k)?'ok':''}" data-k="${k}"><span class="ti">${ic[k]}</span><span class="tk">${t(k)}</span><span class="tn">${nameOf(TASK(d,k))}</span><span class="tc">${has(d,k)?'★':'☆'}</span></button>`).join('')}</div>${full(d)?`<div class="win"><div class="sticker">${STICK[d-1]}</div></div>`:''}`;
   A.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{tone(520,.08);openTask(d,b.dataset.k)});
@@ -59,7 +59,7 @@ function win(d,k){
   const fresh=!has(d,k);
   if(fresh){(cur()[d]=cur()[d]||[]).push(k);save()}
   fanfare();confetti();setI('');keyH=null;
-  const doneDay=full(d),all=total()===72;
+  const doneDay=full(d),all=total()===96;
   $('#area').innerHTML=`<div class="win"><div class="sticker">${doneDay?STICK[d-1]:'⭐'}</div><h3>${doneDay?t('doordone'):t('well')}</h3><p>${t('gotstar')} ★</p>${all?`<p class="allmsg">${t('all')}</p>`:''}<div class="btns"><button class="btn ghost" id="again">${t('again')}</button><button class="btn" id="back">${t('weiter')}</button></div></div>`;
   $('#again').onclick=()=>openTask(d,k);$('#back').onclick=()=>openDay(d);
   $('#stars').textContent=t('stars',total());
@@ -70,7 +70,7 @@ function openLevels(){
   reset();mode='lvl';
   $('#dn').textContent='🎓';$('#gt').textContent=t('lvl');setI(t('chooseLvl'));
   $('#close').hidden=!store.level;
-  $('#area').innerHTML=`<div class="lvls">${[1,2,3,4,5,6,7,8,9].map(L=>`<button class="lv ${store.level===L?'on':''}" data-l="${L}"><b>${L<9?L:'★'}</b><span>${lvlName(L)}</span><small>${LVL[L]} ${t('years')}</small><em>★ ${total(L)}/72</em></button>`).join('')}</div>`;
+  $('#area').innerHTML=`<div class="lvls">${[1,2,3,4,5,6,7,8,9].map(L=>`<button class="lv ${store.level===L?'on':''}" data-l="${L}"><b>${L<9?L:'★'}</b><span>${lvlName(L)}</span><small>${LVL[L]} ${t('years')}</small><em>★ ${total(L)}/96</em></button>`).join('')}</div>`;
   $('#area').querySelectorAll('.lv').forEach(b=>b.onclick=()=>{const L=+b.dataset.l;store.level=L;if(store.legacy){if(!store.prog[L]||!Object.keys(store.prog[L]).length)store.prog[L]=store.legacy;delete store.legacy}save();tone(620,.08);$('#close').hidden=false;applyText();closeGame()});
   $('#ov').hidden=false;
 }
@@ -79,7 +79,7 @@ $('#close').onclick=()=>mode==='task'?openDay(curDay):closeGame();
 $('#lvl').onclick=openLevels;
 $('#ov').onclick=e=>{if(e.target.id==='ov'&&!(mode==='lvl'&&!store.level))closeGame()};
 document.addEventListener('keydown',e=>{if($('#ov').hidden)return;if(e.key==='Escape'){if(mode==='lvl'&&!store.level)return;mode==='task'?openDay(curDay):closeGame()}else if(keyH)keyH(e)});
-$('#speak').onclick=()=>{try{const u=new SpeechSynthesisUtterance($('#gi').textContent||$('#gt').textContent);u.lang=store.lang==='de'?'de-DE':'en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+$('#speak').onclick=()=>{try{const u=new SpeechSynthesisUtterance([...document.querySelectorAll('#gi,#area .story,#area .qq')].map(e=>e.textContent).filter(Boolean).join('. ')||$('#gt').textContent);u.lang=store.lang==='de'?'de-DE':'en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 if(!('speechSynthesis' in window))$('#speak').hidden=true;
 $('#l-en').onclick=()=>{store.lang='en';save();applyText();renderCal()};
 $('#l-de').onclick=()=>{store.lang='de';save();applyText();renderCal()};
