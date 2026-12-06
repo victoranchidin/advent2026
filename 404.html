@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Advent-Spiele</title></head>
+<body style="background:#0f2347;color:#fff;font:18px system-ui,sans-serif;text-align:center;padding:40px">…
+<script>
+{
+  const segs=location.pathname.split('/').filter(Boolean);
+  const LANG={de:'de',deutsch:'de',german:'de',en:'en',english:'en',englisch:'en',ro:'ro',romana:'ro','română':'ro',romanian:'ro','rumänisch':'ro',rumaenisch:'ro'};
+  const lvl=s=>{s=s.replace(/^(klasse|class|clasa|grade|stufe|level|nivel|k)[-_ ]?/,'').replace(/[.]$/,'');
+    if(/^[1-8]$/.test(s))return s;
+    if(['9','a','adult','adults','erwachsene','erwachsen','adulti','adulți','grown-ups'].includes(s))return 'adult';
+    return null};
+  let base='/';
+  if(segs.length){const f=decodeURIComponent(segs[0]).toLowerCase();if(!LANG[f]&&!lvl(f))base='/'+segs.shift()+'/'}
+  let lang=null,lv=null;
+  for(const raw of segs){const s=decodeURIComponent(raw).toLowerCase();if(LANG[s])lang=LANG[s];else if(lvl(s))lv=lvl(s)}
+  location.replace(base+(lang?lang+'/':'')+(lv?lv+'/':'')+location.hash);
+}
+</script></body></html>

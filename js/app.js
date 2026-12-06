@@ -13,7 +13,7 @@ const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(
 const isOpen=d=>preview()||today0()>=new Date(YEAR,11,d);
 const isToday=d=>today0().getTime()===new Date(YEAR,11,d).getTime();
 
-function applyText(){document.documentElement.lang=store.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#l-en').classList.toggle('on',store.lang==='en');$('#l-de').classList.toggle('on',store.lang==='de');$('#l-ro').classList.toggle('on',store.lang==='ro');$('#snd').textContent=store.sound?'🔊':'🔇';$('#lvl').textContent='🎓 '+(store.level?lvlName(store.level):t('lvl'));document.title=t('title')}
+var applyText=function(){document.documentElement.lang=store.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#l-en').classList.toggle('on',store.lang==='en');$('#l-de').classList.toggle('on',store.lang==='de');$('#l-ro').classList.toggle('on',store.lang==='ro');$('#snd').textContent=store.sound?'🔊':'🔇';$('#lvl').textContent='🎓 '+(store.level?lvlName(store.level):t('lvl'));document.title=t('title')}
 function renderCal(){
   $('#grid').innerHTML=ORDER.map(d=>{const done=full(d),n=(cur()[d]||[]).length;return `<button class="door c${d%5} d${d} ${isOpen(d)?'':'locked'} ${done?'done':''} ${isToday(d)&&!done?'today':''}" data-d="${d}" aria-label="${t('door',d)}"><span class="behind">${STICK[d-1]}</span><span class="leaf"><b>${d}</b></span>${done?'<i class="badge">★</i>':n?`<i class="mini">${'★'.repeat(n)}${'☆'.repeat(5-n)}</i>`:''}</button>`}).join('');
   $('#stars').textContent=t('stars',total());
@@ -86,5 +86,11 @@ $('#l-de').onclick=()=>{store.lang='de';save();applyText();renderCal()};
 $('#l-ro').onclick=()=>{store.lang='ro';save();applyText();renderCal()};
 $('#snd').onclick=()=>{store.sound=!store.sound;save();applyText();tone(660,.1)};
 addEventListener('hashchange',renderCal);
+if(window.PRESET){const P=window.PRESET;if(P.lang&&T[P.lang])store.lang=P.lang;if(P.level){store.level=P.level;if(store.legacy){if(!store.prog[P.level]||!Object.keys(store.prog[P.level]).length)store.prog[P.level]=store.legacy;delete store.legacy}}save()}
+const rootURL=()=>new URL('.',document.baseURI).href;
+const shareURL=()=>rootURL()+store.lang+'/'+(store.level?(store.level===9?'adult':store.level)+'/':'');
+const _apply=applyText;
+applyText=function(){_apply();const s=$('#slink');if(s){s.textContent=shareURL();s.href=shareURL()}};
+$('#scopy').onclick=()=>{const b=$('#scopy');try{navigator.clipboard.writeText(shareURL()).then(()=>{b.textContent=t('copied');setTimeout(()=>b.textContent=t('copy'),1500)},()=>{})}catch(e){}};
 applyText();renderCal();if(!store.level)openLevels();
 window.__adv={setLang:l=>{store.lang=l;save();applyText();renderCal()},G,DAYS,LES,MATH,BANK,MT,plan,openGame,openTask,openDay,openLevels,store,save,setLevel:L=>{store.level=L;save();applyText();renderCal()}};

@@ -113,3 +113,4 @@ const VGRO={
   return{chk:all.filter(r=>said.every((x,s)=>!x||x.f(r)===r[s])).length*(said.some(Boolean)?1:9),t:`Pe o insulă trăiesc cavaleri, care spun mereu adevărul, și mincinoși, care mint mereu. Îi întâlnești pe ${k===2?N.join(' și '):'Aron, Bea și Cezar'}. `+said.map((x,s)=>x?`${N[s]} spune: «${x.tx}»`:'').filter(Boolean).join(' '),long:1,q}}
 };
 Object.assign(T.ro,{kyoulead:'Tu începi.',kyoutake:'Tu iei leva!'});
+Object.assign(T.ro,{share:'Link direct pentru această limbă și acest nivel:',copy:'Copiază',copied:'Copiat!'});

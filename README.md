@@ -14,6 +14,7 @@ Behind every door there are five tasks, each worth a star (120 per level):
 
 Doors open at midnight local time on their date. Progress is saved in the browser on that device only. The German content uses Swiss spelling (ss, not ß) and Swiss contexts (Franken, Velo, Samichlaus).
 
+- **Short links** preselect language and level: `…/advent2026/<language>/<level>/`, where the language is `de`, `en` or `ro` and the level is `1` to `8` or `adult`. Examples: `/ro/adult/`, `/de/3/`, `/en/7/`. Either part can be left out (`/ro/`, `/adult/`). Other spellings such as `/adult/ro/`, `/RO/Erwachsene` or `/de/klasse-3` are redirected by `404.html`. The "For grown-ups" box shows the link for the current setting with a Copy button. After changing `index.html`, regenerate the folders with `python3 tools/make_links.py`.
 - To try every door early, add `#preview` to the end of the address.
 - Plain HTML, CSS and JavaScript with no build step: `index.html`, `style.css`, `js/*.js`.
 - Published with GitHub Pages (Settings → Pages → Deploy from branch → `main` / root).

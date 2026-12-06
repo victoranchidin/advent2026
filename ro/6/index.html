@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent-Spiele</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="snow"></div><div class="snow2"></div>
+<div class="village" aria-hidden="true">
+<svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice">
+<path d="M0 90 Q150 50 300 80 T600 70 T900 85 T1200 60 V150 H0Z" fill="#cfdcf2"/>
+<g fill="#16305c">
+<path d="M80 100 l40-34 40 34 v40 h-80z"/><path d="M200 105 l30-26 30 26 v35 h-60z"/><path d="M420 95 l50-40 50 40 v45 h-100z"/><rect x="488" y="48" width="12" height="22"/>
+<path d="M640 102 l36-30 36 30 v38 h-72z"/><path d="M760 90 l24-44 24 44 v50 h-48z"/><path d="M960 100 l44-36 44 36 v40 h-88z"/><path d="M1090 106 l30-24 30 24 v34 h-60z"/>
+</g>
+<g fill="#ffd36b"><rect x="104" y="108" width="12" height="12" rx="2"/><rect x="128" y="108" width="12" height="12" rx="2"/><rect x="222" y="112" width="14" height="12" rx="2"/><rect x="440" y="104" width="14" height="14" rx="2"/><rect x="486" y="104" width="14" height="14" rx="2"/><rect x="664" y="110" width="12" height="12" rx="2"/><rect x="777" y="80" width="14" height="16" rx="7"/><rect x="984" y="108" width="14" height="14" rx="2"/><rect x="1012" y="108" width="14" height="14" rx="2"/><rect x="1113" y="114" width="14" height="12" rx="2"/></g>
+<path d="M0 128 Q300 108 600 126 T1200 120 V150 H0Z" fill="#fff"/>
+</svg>
+</div>
+<main>
+<div class="top">
+<div><h1 data-t="title">Advent-Spiele</h1><p data-t="sub">Hinter jedem Türchen: Spiel, Karten, Lesen, Verstehen und Rechnen</p></div>
+<div class="tools">
+<button class="pill lvlb" id="lvl">🎓</button>
+<span class="pill"><span class="st">★</span><span id="stars">0 von 120</span></span>
+<div class="seg" role="group" aria-label="Language"><button id="l-en">EN</button><button id="l-de">DE</button><button id="l-ro">RO</button></div>
+<button class="icon" id="snd" aria-label="Sound">🔊</button>
+</div>
+</div>
+<div class="board"><div class="grid" id="grid"></div></div>
+<details class="note"><summary data-t="grown">For grown-ups</summary><p data-t="saved">Stars are saved on this device only.</p><p><span data-t="prev">To try every door early, add</span> <code>#preview</code> <span data-t="prev2">to the end of the address.</span></p><p><span data-t="share">Direct link for this language and level:</span><br><a id="slink" href="./"></a> <button class="scopy" id="scopy" data-t="copy">Copy</button></p></details>
+</main>
+<div class="ov" id="ov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="gt">
+<div class="ph"><span class="dn" id="dn">1</span><h2 id="gt"></h2><button class="icon" id="speak" aria-label="Read aloud">🗣️</button><button class="icon" id="close" aria-label="Close">✕</button></div>
+<p class="instr" id="gi"></p>
+<div id="area"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="fx" id="fx"></div>
+<script>window.PRESET={"lang": "ro", "level": 6}</script>
+<script src="js/data.js"></script>
+<script src="js/games.js"></script>
+<script src="js/content.js"></script>
+<script src="js/math.js"></script>
+<script src="js/smart.js"></script>
+<script src="js/verstehen.js"></script>
+<script src="js/karten.js"></script>
+<script src="js/ro.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
